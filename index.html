@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civil Engineering Project NITRR — India Rainfall &amp; River Basin Analysis</title>
+  <meta name="description" content="Civil Engineering Project NITRR: Rainfall and CWC river basin analysis across India comparing forecast vs. actual precipitation with live Open-Meteo weather telemetry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F3'/%3E%3Crect width='32' height='4' fill='%23141413'/%3E%3Cpath d='M16 7C16 7 9 15.5 9 20.5C9 24.4 12.1 27.5 16 27.5C19.9 27.5 23 24.4 23 20.5C23 15.5 16 7 16 7Z' fill='%230F4C81'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="atlas-shell">
+    <div class="top-ink-rule" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead-brand">
+        <h1>Civil Engineering Project NITRR</h1>
+        <p class="masthead-subtitle">India Rainfall &amp; River Basin Analysis — Forecast vs. Actual &amp; Live Telemetry</p>
+      </div>
+
+      <div class="masthead-controls">
+        <div class="control-row">
+          <nav class="timeframe-tabs" role="tablist" aria-label="Rainfall Timeframe">
+            <button type="button" class="tab-btn" data-timeframe="daily" role="tab" aria-selected="false">Every Day (2026 + Live)</button>
+            <button type="button" class="tab-btn is-active" data-timeframe="monsoon" role="tab" aria-selected="true">Monsoon Jun–Sep</button>
+            <button type="button" class="tab-btn" data-timeframe="yearly" role="tab" aria-selected="false">Yearly (5Y)</button>
+          </nav>
+
+          <div class="spatial-mode-toggle" role="tablist" aria-label="Spatial Unit">
+            <button type="button" class="lead-btn is-active" data-spatial-mode="states" role="tab" aria-selected="true">States (36)</button>
+            <button type="button" class="lead-btn" data-spatial-mode="basins" role="tab" aria-selected="false">River Basins (25)</button>
+          </div>
+
+          <label class="select-wrap" aria-label="Filter by Indian State or River Basin">
+            <select id="stateSelector" class="state-select">
+              <option value="ALL">All India (36 States/UTs)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="telemetry-status-row">
+          <span class="live-indicator" id="liveStatusIndicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="liveStatusText">LIVE: OPEN-METEO · CONNECTING…</span>
+          </span>
+          <button type="button" id="refreshLiveBtn" class="text-action-btn" title="Refresh live weather and forecast verification data">Refresh</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- LEFT COLUMN: Map-First Hero + Live Station Telemetry -->
+      <section class="left-pane" aria-label="Spatial Rainfall Departure and Live Stations">
+        <div class="section-header-inline">
+          <div>
+            <h2 class="section-kicker" id="mapSectionTitle">SPATIAL DEPARTURE · MONSOON JUN–SEP 2026</h2>
+            <p class="section-note" id="mapSectionNote">Actual vs. 24h-ahead model forecast across 36 states &amp; UTs. Click any state to isolate.</p>
+          </div>
+          <button type="button" id="resetStateBtn" class="text-action-btn is-hidden">All India</button>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <svg id="indiaMapSvg" class="india-map-svg" role="img" aria-label="Interactive Choropleth Map of India Rainfall Departure"></svg>
+
+          <div id="mapCallout" class="map-callout" aria-live="polite">
+            <div class="callout-title" id="calloutState">MAHARASHTRA</div>
+            <div class="callout-metrics" id="calloutMetrics">Actual: — | Forecast: —</div>
+            <div class="callout-delta" id="calloutDelta">—</div>
+            <div class="callout-meta is-hidden" id="calloutMeta"></div>
+          </div>
+        </div>
+
+        <div class="legend-block" aria-label="Rainfall departure color scale">
+          <div class="legend-swatches" id="legendSwatches"></div>
+          <div class="legend-labels">
+            <span>−60% Deficit</span>
+            <span>0% Normal</span>
+            <span>+60% Excess</span>
+          </div>
+        </div>
+
+        <hr class="hairline-rule" />
+
+        <section class="telemetry-section" aria-label="Live Station Telemetry">
+          <div class="section-header-inline">
+            <h2 class="section-kicker">LIVE STATION TELEMETRY</h2>
+            <form id="citySearchForm" class="inline-search-form" autocomplete="off">
+              <input
+                type="search"
+                id="citySearchInput"
+                class="editorial-input"
+                placeholder="Search any Indian city…"
+                aria-label="Search any Indian city for live weather"
+              />
+              <button type="submit" class="editorial-btn">Go</button>
+            </form>
+          </div>
+          <p class="search-feedback" id="citySearchFeedback" aria-live="polite"></p>
+
+          <div class="table-scroll">
+            <table class="telemetry-table" id="liveTelemetryTable">
+              <thead>
+                <tr>
+                  <th>Station</th>
+                  <th class="num">Temp</th>
+                  <th>Condition</th>
+                  <th class="num">24h Rain</th>
+                  <th class="num">RH / Wind</th>
+                </tr>
+              </thead>
+              <tbody id="liveTelemetryBody"></tbody>
+            </table>
+          </div>
+
+          <div class="station-forecast-strip" id="stationForecastStrip">
+            <div class="strip-head">
+              <span class="strip-title" id="stripStationTitle">7-DAY LIVE OUTLOOK · MUMBAI</span>
+              <span class="strip-meta" id="stripStationMeta">Next 24h rain probability &amp; precipitation</span>
+            </div>
+            <div class="outlook-grid" id="outlookGrid"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- RIGHT COLUMN: Typographic KPIs + Forecast vs Actual Chart + State Departure Table -->
+      <section class="right-pane" aria-label="Forecast versus Actual Rainfall Analysis">
+        <div class="kpi-strip" id="kpiStrip">
+          <article class="kpi-cell">
+            <div class="kpi-label" id="kpiActualLabel">ACTUAL (MONSOON JUN–SEP)</div>
+            <div class="kpi-value" id="kpiActualValue">—</div>
+            <div class="kpi-sub" id="kpiActualSub">vs — forecast · —</div>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-label">FORECAST ACCURACY</div>
+            <div class="kpi-value" id="kpiAccuracyValue">—</div>
+            <div class="kpi-sub" id="kpiAccuracySub">MAE — · r = —</div>
+          </article>
+
+          <article class="kpi-cell">
+            <div class="kpi-label" id="kpiLiveLabel">LIVE SELECTED (MUMBAI)</div>
+            <div class="kpi-value" id="kpiLiveValue">—</div>
+            <div class="kpi-sub" id="kpiLiveSub">Loading live telemetry…</div>
+          </article>
+        </div>
+
+        <hr class="hairline-rule" />
+
+        <section class="chart-section" aria-label="Forecast versus Actual Comparison Chart">
+          <div class="chart-header">
+            <div class="chart-title-wrap">
+              <h2 class="chart-title" id="chartTitle">Forecast vs. Actual Rainfall Accumulation</h2>
+              <p class="chart-subtitle" id="chartSubtitle">Monthly Jun–Sep 2026 mean across 36 state stations (mm)</p>
+            </div>
+
+            <div class="chart-controls">
+              <div class="flat-subtabs" role="tablist" aria-label="Chart metric view">
+                <button type="button" class="subtab-btn is-active" data-chart-mode="comparison" role="tab" aria-selected="true">Comparison</button>
+                <button type="button" class="subtab-btn" data-chart-mode="accuracy" role="tab" aria-selected="false">Accuracy %</button>
+                <button type="button" class="subtab-btn" data-chart-mode="error" role="tab" aria-selected="false">Error Margin</button>
+              </div>
+              <div class="lead-toggle" id="leadToggleGroup" aria-label="Forecast Baseline">
+                <button type="button" class="lead-btn is-active" data-lead="forecast24">24h Forecast</button>
+                <button type="button" class="lead-btn" data-lead="forecast72">72h Forecast</button>
+                <button type="button" class="lead-btn" data-lead="lpa">IMD Normal</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-legend" id="chartLegend"></div>
+
+          <div class="daily-range-bar is-hidden" id="dailyRangeBar" aria-label="Every-Day Date Range">
+            <div class="range-presets">
+              <button type="button" class="range-btn" data-range="14d">14D + 7D Live</button>
+              <button type="button" class="range-btn" data-range="30d">30 Days</button>
+              <button type="button" class="range-btn" data-range="90d">90 Days</button>
+              <button type="button" class="range-btn" data-range="monsoon">Monsoon 122D</button>
+              <button type="button" class="range-btn is-active" data-range="all2026">All 2026 (337D)</button>
+            </div>
+            <div class="custom-date-inputs">
+              <label>From <input type="date" id="dailyStartDate" class="editorial-date-input" min="2026-01-01" /></label>
+              <label>To <input type="date" id="dailyEndDate" class="editorial-date-input" min="2026-01-01" /></label>
+            </div>
+          </div>
+
+          <div class="chart-wrap" id="comparisonChartWrap">
+            <svg id="comparisonChartSvg" class="comparison-chart-svg" role="img" aria-label="Forecast versus Actual Rainfall Bar and Line Chart"></svg>
+            <div id="chartTooltip" class="chart-tooltip is-hidden" role="status"></div>
+          </div>
+
+          <div class="chart-stats-bar" id="chartStatsBar"></div>
+        </section>
+
+        <hr class="hairline-rule" />
+
+        <section class="state-table-section" aria-label="State Departure and Every-Day Rainfall Tables">
+          <div class="section-header-inline table-toolbar">
+            <div>
+              <div class="table-mode-tabs" role="tablist" aria-label="Table View">
+                <button type="button" class="subtab-btn is-active" data-table-view="states" role="tab" aria-selected="true">State Breakdown (36)</button>
+                <button type="button" class="subtab-btn" data-table-view="basins" role="tab" aria-selected="false">River Basins (25 CWC)</button>
+                <button type="button" class="subtab-btn" data-table-view="daily" role="tab" aria-selected="false">Every Day Log (<span id="dailyLogCount">0</span> Days)</button>
+              </div>
+              <p class="section-note" id="stateTableNote">Click a row to inspect that state. Sorted by departure.</p>
+            </div>
+
+            <div class="table-actions" id="stateTableActions">
+              <input
+                type="search"
+                id="stateFilterInput"
+                class="editorial-input editorial-input-sm"
+                placeholder="Filter state…"
+                aria-label="Filter state table"
+              />
+              <button type="button" id="exportCsvBtn" class="editorial-btn">Export CSV</button>
+            </div>
+
+            <div class="table-actions is-hidden" id="dailyTableActions">
+              <select id="dailyMonthFilter" class="editorial-select-sm" aria-label="Filter daily log by month">
+                <option value="ALL">All Dates</option>
+                <option value="FUTURE">Next 7D Outlook</option>
+                <option value="2026-12">Dec 2026</option>
+                <option value="2026-11">Nov 2026</option>
+                <option value="2026-10">Oct 2026</option>
+                <option value="2026-09">Sep 2026</option>
+                <option value="2026-08">Aug 2026</option>
+                <option value="2026-07">Jul 2026</option>
+                <option value="2026-06">Jun 2026</option>
+                <option value="2026-05">May 2026</option>
+                <option value="2026-04">Apr 2026</option>
+                <option value="2026-03">Mar 2026</option>
+                <option value="2026-02">Feb 2026</option>
+                <option value="2026-01">Jan 2026</option>
+              </select>
+              <label class="checkbox-label">
+                <input type="checkbox" id="rainyOnlyCheckbox" /> Rainy only
+              </label>
+              <button type="button" id="dailySortOrderBtn" class="lead-btn">Newest ↓</button>
+              <button type="button" id="exportDailyCsvBtn" class="editorial-btn">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="state-table-scroll" id="stateTableScroll">
+            <table class="departure-table" id="stateDepartureTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">State / UT</th>
+                  <th class="num sortable" data-sort="actual">Actual</th>
+                  <th class="num sortable" data-sort="forecast">Forecast</th>
+                  <th class="num sortable" data-sort="accuracy">Accuracy</th>
+                  <th class="departure-col sortable is-sorted-desc" data-sort="departure">Departure</th>
+                </tr>
+              </thead>
+              <tbody id="stateDepartureBody"></tbody>
+            </table>
+          </div>
+
+          <div class="state-table-scroll is-hidden" id="basinTableScroll">
+            <table class="departure-table basin-table" id="basinDepartureTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">CWC River Basin</th>
+                  <th class="num sortable" data-sort="area">Area (km²)</th>
+                  <th class="num sortable" data-sort="runoff">Runoff (BCM)</th>
+                  <th class="num sortable" data-sort="actual">Actual</th>
+                  <th class="num sortable" data-sort="forecast">Forecast</th>
+                  <th class="num sortable" data-sort="accuracy">Accuracy</th>
+                  <th class="departure-col sortable" data-sort="departure">Departure</th>
+                </tr>
+              </thead>
+              <tbody id="basinDepartureBody"></tbody>
+            </table>
+          </div>
+
+          <div class="state-table-scroll is-hidden" id="dailyTableScroll">
+            <table class="departure-table daily-log-table" id="dailyLogTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th class="num">Actual</th>
+                  <th class="num">Forecast</th>
+                  <th class="num">Error</th>
+                  <th class="num">Accuracy</th>
+                  <th>IMD Intensity</th>
+                </tr>
+              </thead>
+              <tbody id="dailyLogBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="atlas-footer">
+      <div>
+        <strong>Source:</strong> India Meteorological Department, NASA and European Centre for Medium-Range Weather Forecasts
+      </div>
+      <div class="footer-meta" id="footerTimestamp">Civil Engineering Project NITRR · IST (UTC+5:30)</div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

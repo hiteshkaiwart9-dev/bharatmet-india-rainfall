@@ -1,0 +1,305 @@
+{
+  "metadata": {
+    "source": "Central Water Commission (CWC) / India-WRIS Basin Boundaries + Open-Meteo Multi-Point Catchment Verification",
+    "unitNote": "Catchment rainfall averaged across representative Upper, Middle, and Lower hydrological stations"
+  },
+  "basins": [
+    {
+      "name": "Ganga",
+      "bacode": "2A",
+      "areaSqKm": 861452,
+      "runoffBcm": 525.02,
+      "states": "Uttarakhand, UP, MP, Chhattisgarh, Bihar, Jharkhand, Rajasthan, WB, Haryana, HP, Delhi",
+      "lpa": { "jun": 132, "jul": 308, "aug": 286, "sep": 196, "monsoon": 922, "annual": 1120 },
+      "stations": [
+        { "reach": "Upper", "station": "Haridwar", "lat": 29.9457, "lon": 78.1642 },
+        { "reach": "Middle", "station": "Prayagraj", "lat": 25.4358, "lon": 81.8463 },
+        { "reach": "Lower", "station": "Patna", "lat": 25.5941, "lon": 85.1376 }
+      ]
+    },
+    {
+      "name": "Kutch, Saurashtra & Luni",
+      "bacode": "18",
+      "areaSqKm": 321851,
+      "runoffBcm": 15.1,
+      "states": "Rajasthan, Gujarat, Daman & Diu",
+      "lpa": { "jun": 58, "jul": 176, "aug": 152, "sep": 78, "monsoon": 464, "annual": 512 },
+      "stations": [
+        { "reach": "Upper", "station": "Jodhpur", "lat": 26.2389, "lon": 73.0243 },
+        { "reach": "Lower", "station": "Rajkot", "lat": 22.3039, "lon": 70.8022 }
+      ]
+    },
+    {
+      "name": "Indus (Up to Border)",
+      "bacode": "01",
+      "areaSqKm": 321289,
+      "runoffBcm": 73.31,
+      "states": "Jammu & Kashmir, Ladakh, Himachal Pradesh, Punjab, Haryana, Rajasthan, Chandigarh",
+      "lpa": { "jun": 48, "jul": 148, "aug": 144, "sep": 68, "monsoon": 408, "annual": 790 },
+      "stations": [
+        { "reach": "Upper", "station": "Srinagar", "lat": 34.0837, "lon": 74.7973 },
+        { "reach": "Middle", "station": "Kullu", "lat": 31.9579, "lon": 77.1095 },
+        { "reach": "Lower", "station": "Amritsar", "lat": 31.6340, "lon": 74.8723 }
+      ]
+    },
+    {
+      "name": "Godavari",
+      "bacode": "03",
+      "areaSqKm": 312812,
+      "runoffBcm": 110.54,
+      "states": "Maharashtra, Telangana, Andhra Pradesh, MP, Odisha, Chhattisgarh, Karnataka",
+      "lpa": { "jun": 168, "jul": 292, "aug": 268, "sep": 186, "monsoon": 914, "annual": 1132 },
+      "stations": [
+        { "reach": "Upper", "station": "Nashik", "lat": 19.9975, "lon": 73.7898 },
+        { "reach": "Middle", "station": "Nizamabad", "lat": 18.6725, "lon": 78.0941 },
+        { "reach": "Lower", "station": "Rajahmundry", "lat": 17.0005, "lon": 81.8040 }
+      ]
+    },
+    {
+      "name": "Krishna",
+      "bacode": "04",
+      "areaSqKm": 258948,
+      "runoffBcm": 78.12,
+      "states": "Maharashtra, Karnataka, Telangana, Andhra Pradesh",
+      "lpa": { "jun": 134, "jul": 212, "aug": 176, "sep": 154, "monsoon": 676, "annual": 845 },
+      "stations": [
+        { "reach": "Upper", "station": "Satara", "lat": 17.6805, "lon": 74.0183 },
+        { "reach": "Middle", "station": "Raichur", "lat": 16.2120, "lon": 77.3439 },
+        { "reach": "Lower", "station": "Vijayawada", "lat": 16.5062, "lon": 80.6480 }
+      ]
+    },
+    {
+      "name": "Brahmaputra",
+      "bacode": "2B",
+      "areaSqKm": 194413,
+      "runoffBcm": 537.24,
+      "states": "Arunachal Pradesh, Assam, Nagaland, Meghalaya, West Bengal, Sikkim",
+      "lpa": { "jun": 442, "jul": 496, "aug": 368, "sep": 284, "monsoon": 1590, "annual": 2280 },
+      "stations": [
+        { "reach": "Upper", "station": "Dibrugarh", "lat": 27.4728, "lon": 94.9120 },
+        { "reach": "Middle", "station": "Guwahati", "lat": 26.1445, "lon": 91.7362 },
+        { "reach": "Tributary", "station": "Gangtok", "lat": 27.3314, "lon": 88.6138 }
+      ]
+    },
+    {
+      "name": "Mahanadi",
+      "bacode": "08",
+      "areaSqKm": 141589,
+      "runoffBcm": 66.88,
+      "states": "Chhattisgarh, Odisha, MP, Jharkhand, Maharashtra",
+      "lpa": { "jun": 212, "jul": 368, "aug": 358, "sep": 236, "monsoon": 1174, "annual": 1380 },
+      "stations": [
+        { "reach": "Upper", "station": "Raipur", "lat": 21.2514, "lon": 81.6296 },
+        { "reach": "Middle", "station": "Sambalpur", "lat": 21.4669, "lon": 83.9812 },
+        { "reach": "Lower", "station": "Cuttack", "lat": 20.4625, "lon": 85.8830 }
+      ]
+    },
+    {
+      "name": "Inland Drainage (Rajasthan)",
+      "bacode": "19",
+      "areaSqKm": 139942,
+      "runoffBcm": 0.0,
+      "states": "Rajasthan",
+      "lpa": { "jun": 34, "jul": 102, "aug": 94, "sep": 42, "monsoon": 272, "annual": 318 },
+      "stations": [
+        { "reach": "Basin", "station": "Bikaner", "lat": 28.0229, "lon": 73.3119 }
+      ]
+    },
+    {
+      "name": "East Flowing (Pennar–Kanyakumari)",
+      "bacode": "17",
+      "areaSqKm": 100139,
+      "runoffBcm": 16.46,
+      "states": "Tamil Nadu, Andhra Pradesh, Karnataka, Puducherry",
+      "lpa": { "jun": 56, "jul": 96, "aug": 122, "sep": 138, "monsoon": 412, "annual": 1120 },
+      "stations": [
+        { "reach": "North", "station": "Chennai", "lat": 13.0827, "lon": 80.2707 },
+        { "reach": "South", "station": "Madurai", "lat": 9.9252, "lon": 78.1198 }
+      ]
+    },
+    {
+      "name": "Narmada",
+      "bacode": "12",
+      "areaSqKm": 98796,
+      "runoffBcm": 45.64,
+      "states": "Madhya Pradesh, Maharashtra, Gujarat, Chhattisgarh",
+      "lpa": { "jun": 162, "jul": 356, "aug": 334, "sep": 196, "monsoon": 1048, "annual": 1178 },
+      "stations": [
+        { "reach": "Upper", "station": "Jabalpur", "lat": 23.1815, "lon": 79.9864 },
+        { "reach": "Middle", "station": "Narmadapuram", "lat": 22.7519, "lon": 77.7289 },
+        { "reach": "Lower", "station": "Bharuch", "lat": 21.7051, "lon": 72.9959 }
+      ]
+    },
+    {
+      "name": "East Flowing (Mahanadi–Pennar)",
+      "bacode": "16",
+      "areaSqKm": 86643,
+      "runoffBcm": 22.52,
+      "states": "Odisha, Andhra Pradesh",
+      "lpa": { "jun": 146, "jul": 218, "aug": 214, "sep": 192, "monsoon": 770, "annual": 1140 },
+      "stations": [
+        { "reach": "Basin", "station": "Visakhapatnam", "lat": 17.6868, "lon": 83.2185 }
+      ]
+    },
+    {
+      "name": "Cauvery",
+      "bacode": "05",
+      "areaSqKm": 81155,
+      "runoffBcm": 21.36,
+      "states": "Karnataka, Tamil Nadu, Kerala, Puducherry",
+      "lpa": { "jun": 142, "jul": 186, "aug": 154, "sep": 152, "monsoon": 634, "annual": 1086 },
+      "stations": [
+        { "reach": "Upper", "station": "Madikeri", "lat": 12.4244, "lon": 75.7382 },
+        { "reach": "Middle", "station": "Mysuru", "lat": 12.2958, "lon": 76.6394 },
+        { "reach": "Lower", "station": "Tiruchirappalli", "lat": 10.7905, "lon": 78.7047 }
+      ]
+    },
+    {
+      "name": "Tapi",
+      "bacode": "13",
+      "areaSqKm": 65145,
+      "runoffBcm": 14.88,
+      "states": "Maharashtra, Madhya Pradesh, Gujarat",
+      "lpa": { "jun": 148, "jul": 284, "aug": 228, "sep": 156, "monsoon": 816, "annual": 920 },
+      "stations": [
+        { "reach": "Upper", "station": "Betul", "lat": 21.9012, "lon": 77.9016 },
+        { "reach": "Middle", "station": "Jalgaon", "lat": 21.0077, "lon": 75.5626 },
+        { "reach": "Lower", "station": "Surat", "lat": 21.1702, "lon": 72.8311 }
+      ]
+    },
+    {
+      "name": "West Flowing (Tadri–Kanyakumari / Malabar)",
+      "bacode": "15",
+      "areaSqKm": 56177,
+      "runoffBcm": 115.53,
+      "states": "Karnataka, Kerala, Tamil Nadu, Puducherry",
+      "lpa": { "jun": 742, "jul": 764, "aug": 468, "sep": 288, "monsoon": 2262, "annual": 3180 },
+      "stations": [
+        { "reach": "North", "station": "Mangaluru", "lat": 12.9141, "lon": 74.8560 },
+        { "reach": "South", "station": "Kochi", "lat": 9.9312, "lon": 76.2673 }
+      ]
+    },
+    {
+      "name": "West Flowing (Tapi–Tadri / Konkan)",
+      "bacode": "14",
+      "areaSqKm": 55940,
+      "runoffBcm": 87.41,
+      "states": "Gujarat, Maharashtra, Goa, Karnataka, DNH & DD",
+      "lpa": { "jun": 658, "jul": 962, "aug": 612, "sep": 324, "monsoon": 2556, "annual": 2740 },
+      "stations": [
+        { "reach": "North", "station": "Mumbai", "lat": 19.0760, "lon": 72.8777 },
+        { "reach": "South", "station": "Panaji", "lat": 15.4909, "lon": 73.8278 }
+      ]
+    },
+    {
+      "name": "Pennar",
+      "bacode": "09",
+      "areaSqKm": 55213,
+      "runoffBcm": 6.32,
+      "states": "Andhra Pradesh, Karnataka",
+      "lpa": { "jun": 68, "jul": 98, "aug": 114, "sep": 136, "monsoon": 416, "annual": 712 },
+      "stations": [
+        { "reach": "Basin", "station": "Kadapa", "lat": 14.4673, "lon": 78.8242 }
+      ]
+    },
+    {
+      "name": "Brahmani & Baitarani",
+      "bacode": "07",
+      "areaSqKm": 51822,
+      "runoffBcm": 28.48,
+      "states": "Odisha, Jharkhand, Chhattisgarh",
+      "lpa": { "jun": 224, "jul": 362, "aug": 354, "sep": 238, "monsoon": 1178, "annual": 1465 },
+      "stations": [
+        { "reach": "Basin", "station": "Rourkela", "lat": 22.2604, "lon": 84.8536 }
+      ]
+    },
+    {
+      "name": "Barak & Others",
+      "bacode": "2C",
+      "areaSqKm": 41723,
+      "runoffBcm": 48.36,
+      "states": "Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland",
+      "lpa": { "jun": 486, "jul": 492, "aug": 398, "sep": 304, "monsoon": 1680, "annual": 2640 },
+      "stations": [
+        { "reach": "Basin", "station": "Silchar", "lat": 24.8333, "lon": 92.7789 }
+      ]
+    },
+    {
+      "name": "NE Border Rivers (Myanmar/BD)",
+      "bacode": "20",
+      "areaSqKm": 36202,
+      "runoffBcm": 31.0,
+      "states": "Manipur, Mizoram, Tripura, Nagaland",
+      "lpa": { "jun": 348, "jul": 364, "aug": 328, "sep": 252, "monsoon": 1292, "annual": 1960 },
+      "stations": [
+        { "reach": "Basin", "station": "Imphal", "lat": 24.8170, "lon": 93.9368 }
+      ]
+    },
+    {
+      "name": "Mahi",
+      "bacode": "10",
+      "areaSqKm": 34842,
+      "runoffBcm": 11.02,
+      "states": "Rajasthan, Gujarat, Madhya Pradesh",
+      "lpa": { "jun": 112, "jul": 298, "aug": 256, "sep": 134, "monsoon": 800, "annual": 852 },
+      "stations": [
+        { "reach": "Basin", "station": "Banswara", "lat": 23.5461, "lon": 74.4350 }
+      ]
+    },
+    {
+      "name": "North Ladakh (Endorheic)",
+      "bacode": "21",
+      "areaSqKm": 29635,
+      "runoffBcm": null,
+      "states": "Ladakh",
+      "lpa": { "jun": 4, "jul": 12, "aug": 14, "sep": 7, "monsoon": 37, "annual": 92 },
+      "stations": [
+        { "reach": "Basin", "station": "Leh", "lat": 34.1526, "lon": 77.5771 }
+      ]
+    },
+    {
+      "name": "Subarnarekha",
+      "bacode": "06",
+      "areaSqKm": 29196,
+      "runoffBcm": 12.37,
+      "states": "Jharkhand, Odisha, West Bengal",
+      "lpa": { "jun": 218, "jul": 336, "aug": 324, "sep": 246, "monsoon": 1124, "annual": 1428 },
+      "stations": [
+        { "reach": "Basin", "station": "Jamshedpur", "lat": 22.8046, "lon": 86.2029 }
+      ]
+    },
+    {
+      "name": "Sabarmati",
+      "bacode": "11",
+      "areaSqKm": 21674,
+      "runoffBcm": 3.81,
+      "states": "Gujarat, Rajasthan",
+      "lpa": { "jun": 98, "jul": 274, "aug": 226, "sep": 124, "monsoon": 722, "annual": 776 },
+      "stations": [
+        { "reach": "Basin", "station": "Ahmedabad", "lat": 23.0225, "lon": 72.5714 }
+      ]
+    },
+    {
+      "name": "Andaman & Nicobar Drainage",
+      "bacode": "22",
+      "areaSqKm": 7577,
+      "runoffBcm": null,
+      "states": "Andaman & Nicobar Islands",
+      "lpa": { "jun": 456, "jul": 420, "aug": 412, "sep": 438, "monsoon": 1726, "annual": 2967 },
+      "stations": [
+        { "reach": "Basin", "station": "Port Blair", "lat": 11.6234, "lon": 92.7265 }
+      ]
+    },
+    {
+      "name": "Lakshadweep Drainage",
+      "bacode": "23",
+      "areaSqKm": 670,
+      "runoffBcm": null,
+      "states": "Lakshadweep",
+      "lpa": { "jun": 342, "jul": 286, "aug": 218, "sep": 168, "monsoon": 1014, "annual": 1608 },
+      "stations": [
+        { "reach": "Basin", "station": "Kavaratti", "lat": 10.5593, "lon": 72.6358 }
+      ]
+    }
+  ]
+}
